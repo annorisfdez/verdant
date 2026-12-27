@@ -1,0 +1,288 @@
+/* VERDANT — Interactive Atmosphere, Field Studies HUD & Bioluminescent Spore Layer */
+:root {
+  --verdant-accent: #a3e635;
+  --verdant-teal: #34d399;
+  --verdant-gold: #fbbf24;
+  --verdant-glass: rgba(12, 18, 15, 0.72);
+  --verdant-border: rgba(215, 240, 220, 0.16);
+}
+
+/* Top scroll progress hairline */
+#verdant-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 9998;
+  background: linear-gradient(90deg, #34d399, #a3e635, #fbbf24);
+  box-shadow: 0 0 12px rgba(163, 230, 53, 0.65);
+  pointer-events: none;
+  transition: width 90ms linear;
+}
+
+/* Atmospheric mood overlays applied cleanly over the live WebGL canvas */
+body[data-verdant-mood="dawn"] canvas:first-of-type {
+  filter: sepia(0.24) saturate(1.25) brightness(1.06) hue-rotate(-14deg);
+  transition: filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-verdant-mood="dusk"] canvas:first-of-type {
+  filter: brightness(0.76) contrast(1.16) saturate(1.32) hue-rotate(28deg);
+  transition: filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-verdant-mood="noon"] canvas:first-of-type {
+  filter: none;
+  transition: filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bioluminescent firefly/spore particle overlay canvas */
+#verdant-spores {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.65;
+  transition: opacity 0.8s ease;
+}
+body[data-verdant-mood="dusk"] #verdant-spores {
+  opacity: 1;
+}
+
+/* Glassmorphic Field-Studies HUD Bar */
+#verdant-hud {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--verdant-glass);
+  border: 1px solid var(--verdant-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+  font-family: 'Lexend', system-ui, -apple-system, sans-serif;
+  color: #edf5ef;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+#verdant-hud .v-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(215, 240, 220, 0.16);
+}
+
+#verdant-hud .v-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(226, 240, 230, 0.82);
+}
+
+#verdant-hud .v-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--verdant-accent);
+  box-shadow: 0 0 10px var(--verdant-accent);
+  animation: v-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes v-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.78); opacity: 0.55; }
+}
+
+#verdant-hud .v-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#verdant-hud button {
+  appearance: none;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(237, 245, 239, 0.86);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+#verdant-hud button:hover {
+  background: rgba(163, 230, 53, 0.16);
+  border-color: rgba(163, 230, 53, 0.35);
+  color: #ffffff;
+}
+
+#verdant-hud button.is-active {
+  background: rgba(163, 230, 53, 0.22);
+  border-color: rgba(163, 230, 53, 0.65);
+  color: #d9f99d;
+  box-shadow: 0 0 14px rgba(163, 230, 53, 0.22);
+}
+
+#verdant-hud button.v-notes-btn {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.26), rgba(163, 230, 53, 0.22));
+  border-color: rgba(163, 230, 53, 0.45);
+  color: #ecfccb;
+}
+
+/* Field Studies Specimen Modal */
+#verdant-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 9, 7, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  font-family: 'Lexend', system-ui, -apple-system, sans-serif;
+}
+
+#verdant-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#verdant-modal .v-dialog {
+  width: min(760px, 96vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(16, 25, 20, 0.96), rgba(9, 14, 11, 0.98));
+  border: 1px solid rgba(163, 230, 53, 0.26);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  padding: 28px 30px;
+  color: #edf5ef;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#verdant-modal.is-open .v-dialog {
+  transform: translateY(0) scale(1);
+}
+
+#verdant-modal .v-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+#verdant-modal .v-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a3e635;
+  margin-bottom: 6px;
+}
+
+#verdant-modal h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+#verdant-modal .v-close {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #edf5ef;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#verdant-modal .v-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#verdant-modal .v-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(215, 240, 220, 0.12);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+#verdant-modal .v-card:hover {
+  border-color: rgba(163, 230, 53, 0.45);
+  transform: translateY(-2px);
+}
+
+#verdant-modal .v-card-id {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #34d399;
+  text-transform: uppercase;
+}
+
+#verdant-modal .v-card-title {
+  margin: 6px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#verdant-modal .v-card-desc {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(226, 240, 230, 0.74);
+}
+
+#verdant-modal .v-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#verdant-modal .v-tag {
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(163, 230, 53, 0.12);
+  color: #d9f99d;
+}
+
+@media (max-width: 720px) {
+  #verdant-hud {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: space-between;
+    padding: 7px 10px;
+  }
+  #verdant-hud .v-telemetry,
+  #verdant-hud .v-sep:first-of-type {
+    display: none;
+  }
+  #verdant-modal .v-grid {
+    grid-template-columns: 1fr;
+  }
+}
