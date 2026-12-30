@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://annoris.github.io/verdant/">
-    <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Launch%20Live%20Interactive%203D%20Experience-%E2%86%92%20annoris.github.io%2Fverdant-34D399?style=for-the-badge&labelColor=0C120F" alt="Launch Live Interactive 3D Experience" />
+  <a href="https://annorisfdez.github.io/verdant/">
+    <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Launch%20Live%20Interactive%203D%20Experience-%E2%86%92%20annorisfdez.github.io%2Fverdant-34D399?style=for-the-badge&labelColor=0C120F" alt="Launch Live Interactive 3D Experience" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://annoris.github.io/verdant/"><img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-34D399?style=flat-square&logo=githubpages&logoColor=0C120F" alt="Live Demo" /></a>
+  <a href="https://annorisfdez.github.io/verdant/"><img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-34D399?style=flat-square&logo=githubpages&logoColor=0C120F" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/WebGL-Three.js%20%2B%20GLSL%20Canopy-16241C?style=flat-square&logo=threedotjs&logoColor=A3E635" alt="Three.js WebGL" />
   <img src="https://img.shields.io/badge/Audio-Procedural%20Web%20Audio-0C120F?style=flat-square" alt="Web Audio Soundscape" />
   <img src="https://img.shields.io/badge/Atmosphere-Emerald%20%7C%20Dawn%20%7C%20Biolume-A3E635?style=flat-square&labelColor=0C120F" alt="Atmosphere Switcher" />
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://annoris.github.io/verdant/"><strong>🚀 Launch Live Interactive 3D Experience → https://annoris.github.io/verdant/</strong></a>
+  <a href="https://annorisfdez.github.io/verdant/"><strong>🚀 Launch Live Interactive 3D Experience → https://annorisfdez.github.io/verdant/</strong></a>
 </p>
 
 ---
@@ -31,7 +31,7 @@
 ## Live Motion Preview
 
 <p align="center">
-  <a href="https://annoris.github.io/verdant/">
+  <a href="https://annorisfdez.github.io/verdant/">
     <img src="verdant/verdant-demo.gif" alt="VERDANT Interactive 3D Living Canopy — Emerald Noon, Golden Dawn, Biolume Dusk, Scroll Journey & Field Notes Specimen Archive" width="100%" />
   </a>
 </p>
@@ -91,5 +91,5 @@ See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the breakdown of the procedural 3
 ---
 
 <p align="center">
-  VERDANT · <a href="https://annoris.github.io/verdant/">Step Into the Living Canopy</a>
+  VERDANT · <a href="https://annorisfdez.github.io/verdant/">Step Into the Living Canopy</a>
 </p>
